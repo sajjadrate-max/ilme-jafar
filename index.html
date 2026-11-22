@@ -2527,20 +2527,61 @@ window.addEventListener('DOMContentLoaded',function(){
 /* == NAVIGATION == */
 var PAGES=['home','akhbar','asar','customDiv','ismAzam','nujoom','houses','adad','picker','taq3','taq5','taq6','taq7','taq8','taq9','taq10','taq12','taq28','matching','babyname','about','disclaimer','privacy','terms','contact'];
 var homeScrollY = 0;
-function showPg(p, fromPopState){
-  var current = PAGES.find(function(x){var el=document.getElementById('pg-'+x);return el && !el.classList.contains('hidden');});
+/* History model (so the phone's Back button walks back through in-app pages
+   instead of closing the app):
+     base entry   {page:'home', d:-1, base:true}  - the very first entry
+     home         {page:'home', d:0}               - pushed on the first tap
+     inner pages  {page:p, d:n}                    - one entry per page opened
+   Going "home" from inside the app jumps back to the d:0 entry rather than
+   adding a new one, so Back never lands on a stale copy of a page. Back on
+   home lands on the base entry: we show a hint, and only the next Back exits. */
+var navDepth = -1;
+function curPg(){ return PAGES.find(function(x){var el=document.getElementById('pg-'+x);return el && !el.classList.contains('hidden');}); }
+function renderPg(p){
+  var current = curPg();
   if (current === 'home' && p !== 'home') { homeScrollY = window.scrollY; }
   PAGES.forEach(function(x){var el=document.getElementById('pg-'+x);if(el)el.classList.add('hidden');});
   var t=document.getElementById('pg-'+p); if(t) t.classList.remove('hidden');
   if (p === 'home') { window.scrollTo(0, homeScrollY); } else { window.scrollTo(0,0); }
-  if (!fromPopState) {
-    if (p === 'home') { history.replaceState({page:'home'}, ''); }
-    else { history.pushState({page:p}, ''); }
-  }
 }
+function ensureHomeEntry(){
+  if (navDepth < 0) { history.pushState({page:'home', d:0}, ''); navDepth = 0; }
+}
+function showPg(p, fromPopState){
+  if (fromPopState) { renderPg(p); return; }
+  if (p === 'home') {
+    if (navDepth > 0) { history.go(-navDepth); return; } // popstate renders home
+    renderPg('home'); return;
+  }
+  if (p === curPg()) { window.scrollTo(0,0); return; }
+  ensureHomeEntry();
+  navDepth++;
+  history.pushState({page:p, d:navDepth}, '');
+  renderPg(p);
+}
+var exitHintT = null;
+function showExitHint(){
+  var h = document.getElementById('exitHint');
+  if (!h) {
+    h = document.createElement('div'); h.id = 'exitHint';
+    h.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;background:rgba(10,22,40,.95);color:#c9a84c;border:1px solid rgba(201,168,76,.5);border-radius:999px;padding:8px 18px;font-size:14px;direction:rtl;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.4)';
+    document.body.appendChild(h);
+  }
+  h.textContent = 'ایپ بند کرنے کے لیے دوبارہ واپس (Back) دبائیں';
+  h.style.display = 'block';
+  clearTimeout(exitHintT); exitHintT = setTimeout(function(){ h.style.display = 'none'; }, 2500);
+}
+history.replaceState({page:'home', d:-1, base:true}, '');
+// A history entry only "counts" for the Back button if it was added during a
+// user gesture, so the d:0 home entry is added on the first touch/click.
+['pointerdown','keydown'].forEach(function(ev){
+  window.addEventListener(ev, function(){ if (curPg() === 'home' || curPg() === undefined) ensureHomeEntry(); }, true);
+});
 window.addEventListener('popstate', function(e){
-  var p = (e.state && e.state.page) ? e.state.page : 'home';
-  showPg(p, true);
+  var st = e.state || {page:'home', d:-1, base:true};
+  navDepth = (typeof st.d === 'number') ? st.d : -1;
+  renderPg(st.page || 'home');
+  if (st.base) showExitHint();
 });
 
 /* == ABJAD == */
@@ -3497,7 +3538,11 @@ function toggleHousesMap(){
 }
 function initHousesMap(){
   if(housesMapInstance){ setTimeout(function(){housesMapInstance.invalidateSize();},100); return; }
-  if(typeof L==='undefined') return;
+  if(typeof L==='undefined'){
+    var mw=document.getElementById('housesMapWrap');
+    if(mw) mw.innerHTML='<div style="padding:20px;text-align:center;color:#e57373;direction:rtl;">🛜 No internet — نقشہ انٹرنیٹ کے بغیر نہیں کھلتا۔</div>';
+    return;
+  }
   housesMapInstance=L.map('housesMap',{zoomControl:true}).setView([30.3753,69.3451],5);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(housesMapInstance);
   housesMapInstance.on('click',function(e){ onHousesMapClick(e.latlng.lat,e.latlng.lng); });
@@ -4037,6 +4082,14 @@ function submitContactForm(){
   statusEl.style.background = 'rgba(201,168,76,.12)';
   statusEl.style.border = '1px solid rgba(201,168,76,.4)';
   statusEl.style.color = '#c9a84c';
+  if (isOffline()) {
+    statusEl.style.background = 'rgba(229,57,53,.15)';
+    statusEl.style.border = '2px solid #e53935';
+    statusEl.style.color = '#e53935';
+    statusEl.textContent = 'No internet 🛜';
+    btn.disabled = false;
+    return;
+  }
   statusEl.textContent = t.sending;
   statusEl.scrollIntoView({behavior:'smooth', block:'center'});
 
