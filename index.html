@@ -476,6 +476,15 @@ body{background:#0d1c38;background-image:radial-gradient(ellipse 120% 70% at 50%
     </div>
 
     <div class="btn-unit">
+      <button class="home-btn" onclick="showPg('customDiv')" style="border-color:rgba(201,168,76,.6);background:linear-gradient(135deg,#1a3258,#0a1628);">
+        <span class="home-btn-icon">➗</span>
+        <span class="home-btn-title">علم جفر آثار — اپنی مرضی کے عدد پر تقسیم</span>
+        <span class="home-btn-sub">نام، والدہ کا نام، مسئلہ لکھیں — جس عدد پر چاہیں تقسیم کریں</span>
+      </button>
+      <p class="home-btn-desc"><b style="color:#c9a84c;">🔹 یہ کیا ہے؟</b> اگر آپ 3، 4، 7، 9، 12 یا 28 کی بجائے <b>کسی اور خاص عدد</b> پر تقسیم کر کے باقی دیکھنا چاہتے ہیں، تو نام، والدہ کا نام اور مسئلہ لکھیں — مجموعہ خود بخود بن جائے گا، پھر جو عدد چاہیں لکھ کر فوراً باقی دیکھ لیں۔</p>
+    </div>
+
+    <div class="btn-unit">
       <button class="home-btn" onclick="showPg('taq5')">
         <span class="home-btn-icon">➗</span>
         <span class="home-btn-title" data-i18n="taq5Title">علم جفر آثار — 5 پر تقسیم</span>
@@ -840,6 +849,38 @@ body{background:#0d1c38;background-image:radial-gradient(ellipse 120% 70% at 50%
       <div id="calcSteps" style="font-size:14px;color:#faf7f0;line-height:2.5;"></div>
     </div>
     <div id="resBox" style="border-radius:14px;padding:22px;"></div>
+  </div>
+</div>
+
+<!-- CUSTOM-DIVISOR CALCULATOR: name + mother's name + question → abjad total,
+     then divide by ANY number the user types, see the remainder live. -->
+<div id="pg-customDiv" class="main-wrap hidden">
+  <button class="back-btn" onclick="showPg('home')">← واپس</button>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">➗</div>
+      <div><div class="card-title">علم جفر آثار — اپنی مرضی کے عدد پر تقسیم</div><div class="card-sub">نام، والدہ کا نام اور مسئلہ لکھیں — پھر جس عدد پر چاہیں تقسیم کر کے باقی دیکھیں</div></div>
+    </div>
+    <div style="padding:20px;direction:rtl;">
+      <label class="abjad-label">۱. سائل کا نام</label>
+      <div class="abjad-row"><input class="abjad-input" id="cd1" placeholder="مثال: محمد علی" oninput="updCustomDiv()"><div class="abjad-num" id="cdn1">0</div></div>
+      <label class="abjad-label">۲. والدہ کا نام</label>
+      <div class="abjad-row"><input class="abjad-input" id="cd2" placeholder="مثال: عائشہ" oninput="updCustomDiv()"><div class="abjad-num" id="cdn2">0</div></div>
+      <label class="abjad-label">۳. مسئلہ / سوال <span style="font-weight:400;opacity:.7;">(اختیاری)</span></label>
+      <div class="abjad-row"><input class="abjad-input" id="cd3" placeholder="یا علیم — اپنا مسئلہ لکھیں" oninput="updCustomDiv()"><div class="abjad-num" id="cdn3">0</div></div>
+      <div class="total-box">
+        <div class="total-label">مجموعہ ابجد</div>
+        <div class="total-num" id="cdTotNum">0</div>
+        <div class="total-sub" id="cdTotSub">(0 + 0 + 0)</div>
+      </div>
+      <label class="abjad-label">۴. کس عدد پر تقسیم کریں؟</label>
+      <div class="abjad-row"><input class="abjad-input" type="number" min="1" id="cdDivisor" placeholder="مثال: 4، 7، 9، 12 — یا کوئی بھی عدد لکھیں" oninput="updCustomDiv()"></div>
+      <div id="cdDivBox" class="total-box hidden">
+        <div class="total-label" id="cdDivSteps" style="font-size:13px;letter-spacing:0;"></div>
+        <div class="total-num" id="cdRemNum">0</div>
+        <div class="total-sub">باقی (Remainder)</div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2472,7 +2513,7 @@ window.addEventListener('DOMContentLoaded',function(){
 });
 
 /* == NAVIGATION == */
-var PAGES=['home','akhbar','asar','ismAzam','nujoom','houses','adad','picker','taq3','taq5','taq6','taq7','taq8','taq9','taq10','taq12','taq28','matching','babyname','about','disclaimer','privacy','terms','contact'];
+var PAGES=['home','akhbar','asar','customDiv','ismAzam','nujoom','houses','adad','picker','taq3','taq5','taq6','taq7','taq8','taq9','taq10','taq12','taq28','matching','babyname','about','disclaimer','privacy','terms','contact'];
 var homeScrollY = 0;
 function showPg(p, fromPopState){
   var current = PAGES.find(function(x){var el=document.getElementById('pg-'+x);return el && !el.classList.contains('hidden');});
@@ -2506,6 +2547,28 @@ function updAsar(){
   var tot=n1+n2+n3+n4;
   document.getElementById('totNum').textContent=tot;
   document.getElementById('totSub').textContent='('+n1+' + '+n2+' + '+n3+' + '+n4+')';
+}
+
+function updCustomDiv(){
+  var n1=abjad(document.getElementById('cd1').value);
+  var n2=abjad(document.getElementById('cd2').value);
+  var n3=abjad(document.getElementById('cd3').value);
+  document.getElementById('cdn1').textContent=n1;
+  document.getElementById('cdn2').textContent=n2;
+  document.getElementById('cdn3').textContent=n3;
+  var tot=n1+n2+n3;
+  document.getElementById('cdTotNum').textContent=tot;
+  document.getElementById('cdTotSub').textContent='('+n1+' + '+n2+' + '+n3+')';
+
+  var divBox=document.getElementById('cdDivBox');
+  var divVal=document.getElementById('cdDivisor').value.trim();
+  var div=parseInt(divVal,10);
+  if(divVal===''||isNaN(div)||div<=0){ divBox.classList.add('hidden'); return; }
+  divBox.classList.remove('hidden');
+  var quot=Math.floor(tot/div);
+  var rem=tot%div;
+  document.getElementById('cdDivSteps').textContent=tot+' ÷ '+div+' = '+quot+' باقی';
+  document.getElementById('cdRemNum').textContent=rem;
 }
 
 /* == ASAR RESULT == */
