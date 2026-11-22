@@ -859,21 +859,33 @@ body{background:#0d1c38;background-image:radial-gradient(ellipse 120% 70% at 50%
   <div class="card">
     <div class="card-header">
       <div class="card-icon">➗</div>
-      <div><div class="card-title">علم جفر آثار — اپنی مرضی کے عدد پر تقسیم</div><div class="card-sub">نام، والدہ کا نام اور مسئلہ لکھیں — پھر جس عدد پر چاہیں تقسیم کر کے باقی دیکھیں</div></div>
+      <div><div class="card-title">علم جفر آثار — اپنی مرضی کے عدد پر تقسیم</div><div class="card-sub">نام، والدہ کا نام، دن اور مسئلہ لکھیں — پھر جس عدد پر چاہیں تقسیم کر کے باقی دیکھیں</div></div>
     </div>
     <div style="padding:20px;direction:rtl;">
       <label class="abjad-label">۱. سائل کا نام</label>
       <div class="abjad-row"><input class="abjad-input" id="cd1" placeholder="مثال: محمد علی" oninput="updCustomDiv()"><div class="abjad-num" id="cdn1">0</div></div>
       <label class="abjad-label">۲. والدہ کا نام</label>
       <div class="abjad-row"><input class="abjad-input" id="cd2" placeholder="مثال: عائشہ" oninput="updCustomDiv()"><div class="abjad-num" id="cdn2">0</div></div>
-      <label class="abjad-label">۳. مسئلہ / سوال <span style="font-weight:400;opacity:.7;">(اختیاری)</span></label>
+      <label class="abjad-label">۳. جس دن آئے / سوال کیا <span style="font-weight:400;opacity:.7;">(اختیاری)</span></label>
+      <select class="day-select" id="cdDay" onchange="updCustomDiv()">
+        <option value="0">-- دن منتخب کریں --</option>
+        <option value="15">اتوار (Sunday) — 15</option>
+        <option value="30">پیر (Monday) — 30</option>
+        <option value="45">منگل (Tuesday) — 45</option>
+        <option value="60">بدھ (Wednesday) — 60</option>
+        <option value="75">جمعرات (Thursday) — 75</option>
+        <option value="118">جمعہ (Friday) — 118</option>
+        <option value="91">ہفتہ (Saturday) — 91</option>
+      </select>
+      <div style="margin-bottom:14px;display:flex;align-items:center;gap:8px;"><div class="abjad-num" id="cdnDay">0</div><span id="cdDayName" style="font-size:12px;color:rgba(26,50,88,.7);font-weight:700;background:rgba(201,168,76,.1);padding:4px 10px;border-radius:6px;"></span></div>
+      <label class="abjad-label">۴. مسئلہ / سوال <span style="font-weight:400;opacity:.7;">(اختیاری)</span></label>
       <div class="abjad-row"><input class="abjad-input" id="cd3" placeholder="یا علیم — اپنا مسئلہ لکھیں" oninput="updCustomDiv()"><div class="abjad-num" id="cdn3">0</div></div>
       <div class="total-box">
         <div class="total-label">مجموعہ ابجد</div>
         <div class="total-num" id="cdTotNum">0</div>
-        <div class="total-sub" id="cdTotSub">(0 + 0 + 0)</div>
+        <div class="total-sub" id="cdTotSub">(0 + 0 + 0 + 0)</div>
       </div>
-      <label class="abjad-label">۴. کس عدد پر تقسیم کریں؟</label>
+      <label class="abjad-label">۵. کس عدد پر تقسیم کریں؟</label>
       <div class="abjad-row"><input class="abjad-input" type="number" min="1" id="cdDivisor" placeholder="مثال: 4، 7، 9، 12 — یا کوئی بھی عدد لکھیں" oninput="updCustomDiv()"></div>
       <div id="cdDivBox" class="total-box hidden">
         <div class="total-label" id="cdDivSteps" style="font-size:13px;letter-spacing:0;"></div>
@@ -2552,13 +2564,17 @@ function updAsar(){
 function updCustomDiv(){
   var n1=abjad(document.getElementById('cd1').value);
   var n2=abjad(document.getElementById('cd2').value);
+  var daySel=document.getElementById('cdDay');
+  var nDay=parseInt(daySel.value)||0;
   var n3=abjad(document.getElementById('cd3').value);
   document.getElementById('cdn1').textContent=n1;
   document.getElementById('cdn2').textContent=n2;
+  document.getElementById('cdnDay').textContent=nDay;
+  document.getElementById('cdDayName').textContent=nDay>0?daySel.options[daySel.selectedIndex].text.split(' —')[0]:'';
   document.getElementById('cdn3').textContent=n3;
-  var tot=n1+n2+n3;
+  var tot=n1+n2+nDay+n3;
   document.getElementById('cdTotNum').textContent=tot;
-  document.getElementById('cdTotSub').textContent='('+n1+' + '+n2+' + '+n3+')';
+  document.getElementById('cdTotSub').textContent='('+n1+' + '+n2+' + '+nDay+' + '+n3+')';
 
   var divBox=document.getElementById('cdDivBox');
   var divVal=document.getElementById('cdDivisor').value.trim();
