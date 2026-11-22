@@ -285,7 +285,7 @@ body{background:#0d1c38;background-image:radial-gradient(ellipse 120% 70% at 50%
 <body>
 
 <div id="langBar" dir="ltr">
-  <a href="/" id="nav-home" style="color:#c9a84c;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;">🏠 Home</a>
+  <a href="javascript:void(0)" onclick="showPg('home')" id="nav-home" style="color:#c9a84c;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap;">🏠 Home</a>
   <div style="display:flex;align-items:center;gap:6px;">
     <span id="langLabel">🌐 Language:</span>
     <select id="langSelect" onchange="applyLang(this.value)">
@@ -2640,7 +2640,16 @@ function usageLimitBox(){
   '</div>';
 }
 
+function isOffline(){ try{ return navigator.onLine===false; }catch(e){ return false; } }
 function apiErrorBox(retryCallStr){
+  if(isOffline()){
+    return '<div style="background:linear-gradient(135deg,#2d0a0a,#1a0000);border:1px solid rgba(231,76,60,.4);border-radius:14px;padding:24px;text-align:center;direction:rtl;">'+
+    '<div style="font-size:32px;margin-bottom:10px;">🛜</div>'+
+    '<div style="font-size:14px;font-weight:700;color:#e57373;margin-bottom:6px;">No internet 🛜</div>'+
+    '<div style="font-size:12px;color:rgba(250,247,240,.7);margin-bottom:16px;">یہ حصہ انٹرنیٹ کے بغیر کام نہیں کرتا۔ کنکشن بحال ہونے پر دوبارہ کوشش کریں۔</div>'+
+    '<button class="q-btn" style="width:auto;padding:10px 24px;" onclick="'+retryCallStr+'">🔄 دوبارہ کوشش کریں</button>'+
+    '</div>';
+  }
   return '<div style="background:linear-gradient(135deg,#2d0a0a,#1a0000);border:1px solid rgba(231,76,60,.4);border-radius:14px;padding:24px;text-align:center;direction:rtl;">'+
   '<div style="font-size:32px;margin-bottom:10px;">⚠️</div>'+
   '<div style="font-size:14px;font-weight:700;color:#e57373;margin-bottom:6px;">جواب حاصل نہیں ہو سکا</div>'+
@@ -2691,6 +2700,7 @@ function runTaqseemD(divisor){
   var cacheKey=hashKey('taq'+divisor+'|'+q+'|'+tot);
   var cached=aiCacheGet(cacheKey);
   if(cached){ renderNtRh(tb,'جفر کا نتیجہ',cached.nt,cached.rh); return; }
+  if(isOffline()){ tb.innerHTML=apiErrorBox('runTaqseemD('+divisor+')'); return; }
 
   tb.innerHTML='<div style="background:linear-gradient(135deg,#122040,#0a1628);border-radius:14px;padding:28px;text-align:center;direction:rtl;border:1px solid rgba(201,168,76,.2);"><div style="font-size:36px;margin-bottom:12px;">🔮</div><div style="font-size:15px;font-weight:700;color:#c9a84c;margin-bottom:6px;">علم جفر کی روشنی میں تجزیہ جاری ہے</div><div style="font-size:12px;color:rgba(201,168,76,.4);margin-bottom:16px;">جواب تیار ہو رہا ہے...</div><div class="loading-dots" style="margin:0 auto;"><span></span><span></span><span></span></div></div>';
 
@@ -2755,6 +2765,7 @@ function runMatching(){
   var cacheKey=hashKey('matching|'+name1+'|'+name2);
   var cached=aiCacheGet(cacheKey);
   if(cached){ renderNtRh(mb,'جفر کا نتیجہ',cached.nt,cached.rh); return; }
+  if(isOffline()){ mb.innerHTML=apiErrorBox('runMatching()'); return; }
 
   mb.innerHTML='<div style="background:linear-gradient(135deg,#122040,#0a1628);border-radius:14px;padding:28px;text-align:center;direction:rtl;border:1px solid rgba(201,168,76,.2);"><div style="font-size:36px;margin-bottom:12px;">🔮</div><div style="font-size:15px;font-weight:700;color:#c9a84c;margin-bottom:6px;">علم جفر کی روشنی میں تجزیہ جاری ہے</div><div style="font-size:12px;color:rgba(201,168,76,.4);margin-bottom:16px;">جواب تیار ہو رہا ہے...</div><div class="loading-dots" style="margin:0 auto;"><span></span><span></span><span></span></div></div>';
 
@@ -2951,6 +2962,7 @@ function runJafar(){
   var cacheKey='jafr_'+hashKey(q+'|'+ext.join(''));
   var cached=aiCacheGet(cacheKey);
   if(cached){ renderNtRh(aiDiv,'جفر کا نتیجہ',cached.nt,cached.rh); return; }
+  if(isOffline()){ showFallback(aiDiv,ext,q); return; }
 
   aiDiv.innerHTML='<div style="font-size:36px;margin-bottom:12px;">🔮</div><div style="font-size:15px;font-weight:700;color:#c9a84c;margin-bottom:6px;">علم جفر کی روشنی میں تجزیہ جاری ہے</div><div style="font-size:12px;color:rgba(201,168,76,.4);margin-bottom:16px;">جواب تیار ہو رہا ہے...</div><div class="loading-dots" style="margin:0 auto;"><span></span><span></span><span></span></div>';
 
@@ -3201,6 +3213,7 @@ function runNujoomAI(burj){
   var cacheKey=hashKey('nujoom|'+burj.name);
   var cached=aiCacheGet(cacheKey);
   if(cached){ renderNtRh(ab,'تفصیلی تجزیہ',cached.nt,cached.rh); return; }
+  if(isOffline()){ ab.innerHTML=apiErrorBox('runNujoomAI(BURUJ_DATA['+BURUJ_DATA.indexOf(burj)+'])'); return; }
 
   ab.innerHTML='<div style="background:linear-gradient(135deg,#122040,#0a1628);border-radius:14px;padding:28px;text-align:center;direction:rtl;border:1px solid rgba(201,168,76,.2);"><div style="font-size:36px;margin-bottom:12px;">🔮</div><div style="font-size:15px;font-weight:700;color:#c9a84c;margin-bottom:6px;">علم نجوم کی روشنی میں تفصیلی تجزیہ جاری ہے</div><div style="font-size:12px;color:rgba(201,168,76,.4);margin-bottom:16px;">جواب تیار ہو رہا ہے...</div><div class="loading-dots" style="margin:0 auto;"><span></span><span></span><span></span></div></div>';
 
@@ -3250,6 +3263,7 @@ function lookupHousesCity(){
     st.textContent='📍 '+(cached.label||cityName)+' | ٹائم زون: UTC '+(cached.tz>=0?'+':'')+cached.tz;
     return;
   }
+  if(isOffline()){ st.textContent='🛜 No internet — یہ شہر تلاش کرنے کے لیے انٹرنیٹ درکار ہے، یا نیچے لنک سے کوآرڈینیٹس خود درج کریں۔'; return; }
 
   st.textContent='🔎 شہر تلاش کیا جا رہا ہے…';
 
@@ -3523,6 +3537,7 @@ function runHousesAI(ascBurj,houseSummaryLines){
   var cacheKey=hashKey('houses|'+ascBurj.name+'|'+houseSummaryLines.join('|'));
   var cached=aiCacheGet(cacheKey);
   if(cached){ renderNtRh(ab,'تفصیلی تجزیہ',cached.nt,cached.rh); return; }
+  if(isOffline()){ ab.innerHTML=apiErrorBox('runHouses()'); return; }
 
   ab.innerHTML='<div style="background:linear-gradient(135deg,#122040,#0a1628);border-radius:14px;padding:28px;text-align:center;direction:rtl;border:1px solid rgba(201,168,76,.2);"><div style="font-size:36px;margin-bottom:12px;">🔮</div><div style="font-size:15px;font-weight:700;color:#c9a84c;margin-bottom:6px;">زائچے کی روشنی میں تفصیلی تجزیہ جاری ہے</div><div style="font-size:12px;color:rgba(201,168,76,.4);margin-bottom:16px;">جواب تیار ہو رہا ہے...</div><div class="loading-dots" style="margin:0 auto;"><span></span><span></span><span></span></div></div>';
 
@@ -3632,6 +3647,7 @@ function runAdadAI(mulank,bhagyank,nameNum){
   var cacheKey=hashKey('adad|'+mulank+'|'+bhagyank+'|'+nameNum);
   var cached=aiCacheGet(cacheKey);
   if(cached){ renderNtRh(ab,'تفصیلی تجزیہ',cached.nt,cached.rh); return; }
+  if(isOffline()){ ab.innerHTML=apiErrorBox('runAdadAI('+mulank+','+bhagyank+','+nameNum+')'); return; }
 
   ab.innerHTML='<div style="background:linear-gradient(135deg,#122040,#0a1628);border-radius:14px;padding:28px;text-align:center;direction:rtl;border:1px solid rgba(201,168,76,.2);"><div style="font-size:36px;margin-bottom:12px;">🔮</div><div style="font-size:15px;font-weight:700;color:#c9a84c;margin-bottom:6px;">علم الاعداد کی روشنی میں تفصیلی تجزیہ جاری ہے</div><div style="font-size:12px;color:rgba(201,168,76,.4);margin-bottom:16px;">جواب تیار ہو رہا ہے...</div><div class="loading-dots" style="margin:0 auto;"><span></span><span></span><span></span></div></div>';
 
@@ -3771,6 +3787,7 @@ function runBabyName(){
   var cacheKey=hashKey('babyname|'+gender+'|'+relation+'|'+parentName);
   var cached=aiCacheGet(cacheKey);
   if(cached){ renderBabyNames(bb,cached.text,parentName); return; }
+  if(isOffline()){ bb.innerHTML=apiErrorBox('runBabyName()'); return; }
 
   bb.innerHTML='<div style="background:linear-gradient(135deg,#122040,#0a1628);border-radius:14px;padding:28px;text-align:center;direction:rtl;border:1px solid rgba(201,168,76,.2);"><div style="font-size:36px;margin-bottom:12px;">👶</div><div style="font-size:15px;font-weight:700;color:#c9a84c;margin-bottom:6px;">مناسب نام تلاش کیے جا رہے ہیں</div><div style="font-size:12px;color:rgba(201,168,76,.4);margin-bottom:16px;">جواب تیار ہو رہا ہے...</div><div class="loading-dots" style="margin:0 auto;"><span></span><span></span><span></span></div></div>';
 
