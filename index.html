@@ -329,18 +329,6 @@ body{background:#0d1c38;background-image:radial-gradient(ellipse 120% 70% at 50%
 <div id="pg-home" class="home-wrap">
   <div class="home-intro" id="homeIntro">بسم اللہ الرحمن الرحیم<br>علم جفر کے مختلف طریقوں سے روحانی رہنمائی حاصل کریں</div>
 
-  <!-- MAREEZ KHATA BUTTON -->
-  <div class="home-btns">
-    <div class="btn-unit">
-      <a class="home-btn" href="/mareez-khata/" style="text-decoration:none;color:inherit;border-color:rgba(201,168,76,.6);background:linear-gradient(135deg,#1a3258,#0a1628);">
-        <span class="home-btn-icon">📒</span>
-        <span class="home-btn-title">مریضوں کا کھاتہ</span>
-        <span class="home-btn-sub">مریض، دوائیں، علاج اور فالو اپ کا مکمل ریکارڈ رکھیں</span>
-      </a>
-      <p class="home-btn-desc"><b style="color:#c9a84c;">🔹 مریضوں کا کھاتہ کیا ہے؟</b> مریض کا نام، رابطہ، بیماری اور علامات درج کریں، دی گئی دوائیں اور فالو اپ کا نتیجہ محفوظ رکھیں — مکمل طور پر آف لائن، اسی موبائل پر۔</p>
-    </div>
-  </div>
-
   <!-- MASTER SUMMARY OF ALL TOOLS -->
   <div style="width:100%;max-width:500px;background:linear-gradient(135deg,#1a2f52,#0a1628);border:1px solid rgba(201,168,76,.3);border-radius:14px;padding:18px 20px;margin-bottom:16px;direction:rtl;" data-i18n-html="masterSummary">
     <div style="font-size:15px;font-weight:700;color:#f0d878;margin-bottom:12px;text-align:center;">📚 ہمارے تمام طریقے — ایک نظر میں</div>
@@ -380,6 +368,15 @@ body{background:#0d1c38;background-image:radial-gradient(ellipse 120% 70% at 50%
         <span class="home-btn-sub" id="btn1Sub">اپنا نام اور سوال لکھیں، فوری جواب پائیں</span>
       </button>
       <p class="home-btn-desc" data-i18n-html="akhbarExplain"><b>🔹 علم جفر اخبار کیا ہے؟</b> یہ علم جفر کا سب سے پرانا اور روایتی طریقہ ہے۔ سوال کے حروف کو "جعفر گرڈ" میں سجا کر ایک مخصوص حرف نکالا جاتا ہے، اور اسی کی روشنی میں <b>آپ کے سوال کا براہ راست جواب</b> دیا جاتا ہے۔</p>
+    </div>
+
+    <div class="btn-unit">
+      <button class="home-btn" onclick="showPg('asar')">
+        <span class="home-btn-icon">🔢</span>
+        <span class="home-btn-title" data-i18n="asarBtnTitle">علم جفر آثار — 4 پر تقسیم</span>
+        <span class="home-btn-sub" data-i18n="asarBtnTag">مسئلہ اصل میں کیا ہے — جسمانی یا روحانی؟</span>
+      </button>
+      <p class="home-btn-desc" data-i18n-html="asarBtnSub"><b>🔹 4 پر تقسیم کرنے کا مطلب:</b> جب مجموعہ 4 پر تقسیم کیا جاتا ہے تو اس سے یہ پتا چلتا ہے کہ <b>آپ کا مسئلہ اصل میں ہے کیا</b> — یعنی یہ جسمانی بیماری ہے، کسی روحانی چیز کا اثر ہے، یا کوئی اور پوشیدہ وجہ ہے۔</p>
     </div>
   </div>
 
@@ -464,15 +461,6 @@ body{background:#0d1c38;background-image:radial-gradient(ellipse 120% 70% at 50%
         <span class="home-btn-sub" data-i18n="taq3BtnTag">معاملہ ابھی کس مرحلے میں ہے؟</span>
       </button>
       <p class="home-btn-desc" data-i18n-html="taq3BtnSub"><b style="color:#c9a84c;">🔹 3 پر تقسیم کرنے کا مطلب:</b><br>جب مجموعہ 3 پر تقسیم کیا جاتا ہے تو اس سے یہ پتا چلتا ہے کہ <b>آپ کا معاملہ ابھی کس مرحلے میں ہے</b> — ابتدا میں ہے، درمیان میں ہے، یا انجام کے قریب ہے۔ آسان لفظوں میں: "معاملہ ابھی کس مرحلے پر ہے؟"</p>
-    </div>
-
-    <div class="btn-unit">
-      <button class="home-btn" onclick="showPg('asar')">
-        <span class="home-btn-icon">🔢</span>
-        <span class="home-btn-title" data-i18n="asarBtnTitle">علم جفر آثار — 4 پر تقسیم</span>
-        <span class="home-btn-sub" data-i18n="asarBtnTag">مسئلہ اصل میں کیا ہے — جسمانی یا روحانی؟</span>
-      </button>
-      <p class="home-btn-desc" data-i18n-html="asarBtnSub"><b>🔹 4 پر تقسیم کرنے کا مطلب:</b> جب مجموعہ 4 پر تقسیم کیا جاتا ہے تو اس سے یہ پتا چلتا ہے کہ <b>آپ کا مسئلہ اصل میں ہے کیا</b> — یعنی یہ جسمانی بیماری ہے، کسی روحانی چیز کا اثر ہے، یا کوئی اور پوشیدہ وجہ ہے۔</p>
     </div>
 
     <div class="btn-unit">
